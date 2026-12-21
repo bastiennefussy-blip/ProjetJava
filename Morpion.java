@@ -21,4 +21,12 @@ public class Morpion {
         }
         System.out.println();
     }
+    // Place un symbole. Renvoie false si le coup est impossible
+    public boolean jouer(int ligne, int colonne, char symbole) {
+        if (ligne < 0 || ligne > 2 || colonne < 0 || colonne > 2 || grille[ligne][colonne] != ' ') {
+            return false;
+        }
+        grille[ligne][colonne] = symbole;
+        return true;
+    }
 }
