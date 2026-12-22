@@ -15,14 +15,33 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Morpion jeu = new Morpion();
+        // Choix du mode de jeu
+        int mode = 0;
+        while (mode != 1 && mode != 2) {
+            System.out.print("Choisissez le mode de jeu (1: joueur contre joueur, 2: joueur contre ordinateur) : ");
+            mode = sc.nextInt();
+            sc.nextLine();
+        }
+        // Choix du niveau de l'ordinateur si nécessaire
+        int niveau = 0;
+        if (mode == 2) {
+            while (niveau != 1 && niveau != 2) {
+                System.out.print("Choisissez le niveau de l'ordinateur (1: facile, 2: impossible) : ");
+                niveau = sc.nextInt();
+                sc.nextLine();
+            }
+        }
         // Lecture des noms des joueurs
         System.out.print("Nom du joueur 1 (X) : ");
         String nom1 = sc.nextLine();
-        System.out.print("Nom du joueur 2 (O) : ");
-        String nom2 = sc.nextLine();
+        String nom2 = "Ordinateur";
+        if (mode == 1) {
+            System.out.print("Nom du joueur 2 (O) : ");
+            nom2 = sc.nextLine();
+        }
         String nom = nom1;
         char symbole = 'X';
-
+        // Boucle principale du jeu
         while (true) {
             jeu.afficher();
             System.out.println("Au tour de " + nom + " (" + symbole + ")");
@@ -34,6 +53,18 @@ public class Main {
                 ligne = lireNombre(sc, "Ligne (1-3) : ");
                 colonne = lireNombre(sc, "Colonne (1-3) : ");
             }
+            // Vérification de la victoire
+            if (jeu.aGagne(symbole)) {
+                jeu.afficher();
+                System.out.println("Bravo " + nom + ", tu as gagne !");
+                break;
+            }
+            // Vérification de l'égalité
+            if (jeu.estPleine()) {
+                jeu.afficher();
+                System.out.println("Match nul !");
+                break;
+            }
             // Passage à l'autre joueur
             if (symbole == 'X') {
                 symbole = 'O';
@@ -41,12 +72,6 @@ public class Main {
             } else {
                 symbole = 'X';
                 nom = nom1;
-            }
-            // Vérification de la victoire
-            if (jeu.aGagne(symbole)) {
-                jeu.afficher();
-                System.out.println("Bravo " + nom + ", tu as gagne !");
-                break;
             }
         }
     }

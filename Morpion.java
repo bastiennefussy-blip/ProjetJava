@@ -48,4 +48,13 @@ public class Morpion {
         }
         return false;
     }
+    // Vérifie si la grille est pleine
+    public boolean estPleine() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (grille[i][j] == ' ') return false;
+            }
+        }
+        return true;
+    }
 }
