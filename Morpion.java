@@ -29,4 +29,23 @@ public class Morpion {
         grille[ligne][colonne] = symbole;
         return true;
     }
+    // Vérifie si un joueur a gagné
+    public boolean aGagne(char s) {
+        for (int i = 0; i < 3; i++) {
+            if (grille[i][0] == s && grille[i][1] == s && grille[i][2] == s) {
+                return true;
+            }
+            if (grille[0][i] == s && grille[1][i] == s && grille[2][i] == s) {
+                return true;
+            }
+        }
+        // les deux diagonales
+        if (grille[0][0] == s && grille[1][1] == s && grille[2][2] == s) {
+            return true;
+        }
+        if (grille[0][2] == s && grille[1][1] == s && grille[2][0] == s) {
+            return true;
+        }
+        return false;
+    }
 }
