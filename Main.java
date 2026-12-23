@@ -45,13 +45,25 @@ public class Main {
         while (true) {
             jeu.afficher();
             System.out.println("Au tour de " + nom + " (" + symbole + ")");
-            // Lecture des coordonnées de la case à jouer
-            int ligne = lireNombre(sc, "Ligne (1-3) : ");
-            int colonne = lireNombre(sc, "Colonne (1-3) : ");
-            while (!jeu.jouer(ligne - 1, colonne - 1, symbole)) {
-                System.out.println("Case invalide ou deja prise, recommence.");
-                ligne = lireNombre(sc, "Ligne (1-3) : ");
-                colonne = lireNombre(sc, "Colonne (1-3) : ");
+            if (mode == 2 && symbole == 'O') {
+                // Tour de l'ordinateur
+                int[] coup;
+                if (niveau == 1) {
+                    coup = jeu.coupAleatoire();
+                } else {
+                    coup = jeu.meilleurCoup(symbole);
+                }
+                jeu.jouer(coup[0], coup[1], symbole);
+            } else {
+                // Tour du joueur
+                // Lecture des coordonnées de la case à jouer
+                int ligne = lireNombre(sc, "Ligne (1-3) : ");
+                int colonne = lireNombre(sc, "Colonne (1-3) : ");
+                while (!jeu.jouer(ligne - 1, colonne - 1, symbole)) {
+                    System.out.println("Case invalide ou deja prise, recommence.");
+                    ligne = lireNombre(sc, "Ligne (1-3) : ");
+                    colonne = lireNombre(sc, "Colonne (1-3) : ");
+                }
             }
             // Vérification de la victoire
             if (jeu.aGagne(symbole)) {

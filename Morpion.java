@@ -1,3 +1,6 @@
+
+import java.util.Random;
+
 public class Morpion {
     private char[][] grille = new char[3][3];
  
@@ -56,5 +59,78 @@ public class Morpion {
             }
         }
         return true;
+    }
+    // Fonction pour trouver le meilleur coup
+    public int [] meilleurCoup(char symbole) {
+        char adversaire =  'X';
+        // Vérifie si l'ordinateur peut gagner au prochain coup
+        for (int i =0; i < 3; i++){
+            for (int j = 0; j < 3; j++){
+                if (grille[i][j] == ' '){
+                    grille[i][j] = symbole;
+                    if (aGagne(symbole)){
+                        grille[i][j] = ' ';
+                        return new int[]{i, j};
+                    }
+                    grille[i][j] = ' ';
+                }
+            }
+        }
+        //Vérifie si l'adversaire peut gagner au prochain coup et bloque-le
+        for (int i = 0; i < 3; i++){
+            for (int j = 0; j < 3; j++){
+                if (grille[i][j] == ' '){
+                    grille[i][j] = adversaire;
+                    if (aGagne(adversaire)){
+                    grille[i][j] = ' ';
+                    return new int[]{i, j};
+                }
+                grille[i][j] = ' ';
+                }
+            }
+        }
+        // Prends le centre si disponible
+        if (grille[1][1] == ' '){
+            return new int[]{1, 1};
+        }
+        // Vérifie si l'adversaire a deux coins opposés et prend un côté
+        boolean coinsOpposes = (grille[0][0] == adversaire && grille[2][2] == adversaire) || (grille[0][2] == adversaire && grille[2][0] == adversaire);
+        if (coinsOpposes && grille[1][1] == symbole) {
+            int[][] cotes = {{0, 1}, {1, 0}, {1, 2}, {2, 1}};
+            for (int[] cote : cotes) {
+                if (grille[cote[0]][cote[1]] == ' ') return cote;
+                // Prends le centre si disponible
+                if (grille[1][1] == ' '){
+                    return new int[]{1, 1};
+                }
+            }
+        }
+
+        // Sinon prends un coin si disponible
+        if (grille[0][0] == ' '){
+            return new int[]{0, 0};
+        }
+        if (grille[0][2] == ' '){
+            return new int[]{0, 2};
+        }
+        if (grille[2][0] == ' '){
+            return new int[]{2, 0};
+        }
+        if (grille[2][2] == ' '){
+            return new int[]{2, 2};
+        }
+        return null;
+    }
+    // Fonction pour un coup aléatoire
+    public int[] coupAleatoire() {
+        int[] coup = new int[2];
+        Random rand = new Random();
+        coup[0] = rand.nextInt(3);
+        coup[1] = rand.nextInt(3);
+        while (grille[coup[0]][coup[1]] != ' ') {
+            coup[0] = rand.nextInt(3);
+            coup[1] = rand.nextInt(3);
+        }
+        return coup;
     }
 }

@@ -8,7 +8,7 @@ Auteur : Bastien NEFUSSY
 
 ## Objectifs
 Programmer un jeu de morpion complet en Java, en séparant la logique du jeu (Morpion) et le déroulement de la partie (Main).
-Implémenter un adversaire informatique, d'abord simple puis imbattable.
+Implémenter un adversaire informatique, d'abord simple avec des coups aléatoire puis impossible.
 Utiliser Git et GitHub avec des commits réguliers et explicites pour conserver l'historique du travail.
 
 ## Fonctionnalités
@@ -22,4 +22,12 @@ Détection de la victoire (lignes, colonnes, diagonales) et du match nul.
 
 ## Technologies utilisées
 Git/GitHub pour la gestion de versions
-VS Code comme environnement de travail
+
+## Comment jouer ?
+Lancer le programme. 
+Choisir entre le mode 2 joueur (1) et le mode contre l'ordinateur (2).
+Si le mode contre l'ordinateur est choisi, choisir entre le niveau facile (1) et impossible (2).
+Ensuite, choisir ses pseudos.
+Choisir la case où jouer (d'abord ligne puis colonne).
+Quand les conditions de victoires sont respecté la partie s'arrêtent et désigne le gagnant.
+Si toutes les cases sont remplis, la partie est considérée comme nul et s'arrêtent.
